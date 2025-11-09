@@ -1,0 +1,109 @@
+@startuml Parcial_AYED2_Proveedores
+
+' ---------------------------------------
+' Configuración y Estilo
+' ---------------------------------------
+skinparam class {
+    BackgroundColor White
+    ArrowColor #2A7C3D
+    BorderColor #2A7C3D
+}
+skinparam relationship {
+    Color #2A7C3D
+    LineStyle Ortho
+}
+hide circle
+left to right direction
+
+' ---------------------------------------
+' Clases de Entidad (Datos)
+' ---------------------------------------
+
+class Articulo {
+    - codigo: string
+    - nombre: string
+    - precio: double
+    + Articulo(codigo, nombre, precio)
+    + getCodigo(): string
+    + getPrecio(): double
+    + mostrar()
+}
+
+class Proveedor {
+    - codigo: string
+    - nombre: string
+    - direccion: string
+    + Proveedor(codigo, nombre, direccion)
+    + getCodigo(): string
+    + getNombre(): string
+    + getDireccion(): string
+    + setDireccion(nuevaDireccion: const string&)  // CRUD: Update
+    + mostrar()
+}
+
+class Empleado {
+    - codigo: string
+    - nombre: string
+    - direccion: string
+    - puesto: string
+    + Empleado(codigo, nombre, direccion, puesto)
+    + getCodigo(): string
+    + getNombre(): string
+    + getPuesto(): string
+    + mostrar()
+}
+
+' ---------------------------------------
+' Clase de Operación
+' ---------------------------------------
+
+class PedidoProveedor {
+    - codigo: string
+    - proveedor: Proveedor*
+    - empleado: Empleado*
+    - articulos: list<Articulo*>
+    + PedidoProveedor(codigo, proveedor, empleado)
+    + getCodigo() const: string
+    + agregarArticulo(articulo: Articulo*)
+    + calcularTotal() const: double <<GRASP: Experto>>
+    + mostrar()
+}
+
+' ---------------------------------------
+' Clase Controladora (Gestor)
+' ---------------------------------------
+
+class GestorDatos {
+    - articulos: list<unique_ptr<Articulo>>
+    - proveedores: list<unique_ptr<Proveedor>>
+    - empleados: list<unique_ptr<Empleado>>
+    - pedidos: list<unique_ptr<PedidoProveedor>>
+    + cargarArticulo(...) : Articulo*
+    + cargarProveedor(...) : Proveedor* <<CRUD: Create>>
+    + cargarEmpleado(...) : Empleado*
+    + buscarProveedor(codigo: string) : Proveedor* <<CRUD: Read>>
+    + eliminarProveedor(codigo: string) : bool <<CRUD: Delete>>
+    + cargarPedido(...) : PedidoProveedor*
+    + mostrarPedidos()
+}
+note top of GestorDatos
+  <<GRASP: Controlador>>
+  Aplica RAII con unique_ptr
+end note
+
+' ---------------------------------------
+' Relaciones
+' ---------------------------------------
+
+' PedidoProveedor contiene referencias a Proveedor, Empleado y Artículos
+PedidoProveedor "1" --> "1" Proveedor : contiene
+PedidoProveedor "1" --> "1" Empleado : asignado a
+PedidoProveedor "1" --> "0..*" Articulo : incluye
+
+' GestorDatos maneja (posee) las colecciones
+GestorDatos "1" *-- "0..*" Articulo
+GestorDatos "1" *-- "0..*" Proveedor
+GestorDatos "1" *-- "0..*" Empleado
+GestorDatos "1" *-- "0..*" PedidoProveedor
+
+@enduml
