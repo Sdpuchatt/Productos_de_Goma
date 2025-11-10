@@ -12,7 +12,7 @@ string Proveedor::getCodigo() const { return codigo; }
 string Proveedor::getNombre() const { return nombre; }
 string Proveedor::getDireccion() const { return direccion; }
 
-// Implementación de la operación CRUD: Update
+
 void Proveedor::setDireccion(const string& nuevaDireccion) {
     direccion = nuevaDireccion; 
 }

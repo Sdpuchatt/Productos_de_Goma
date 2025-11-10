@@ -1,0 +1,84 @@
+@startuml
+skinparam handwritten false
+
+' Clases de Dominio
+class Articulo {
+    - codigo: string
+    - nombre: string
+    - precio: double
+    + Articulo(...)
+    + getCodigo(): string
+    + getPrecio(): double
+    + mostrar()
+}
+
+class Proveedor {
+    - codigo: string
+    - nombre: string
+    - direccion: string
+    + Proveedor(...)
+    + getCodigo(): string
+    + setDireccion(nuevaDireccion: const string&)
+    + mostrar()
+}
+
+class Empleado {
+    - codigo: string
+    - nombre: string
+    - direccion: string
+    - puesto: string
+    + Empleado(...)
+    + getCodigo(): string
+    + getPuesto(): string
+    + mostrar()
+}
+
+class PedidoProveedor {
+    - codigo: string
+    - proveedor: Proveedor*
+    - empleado: Empleado*
+    - articulos: list<Articulo*>
+    + PedidoProveedor(...)
+    + agregarArticulo(articulo: Articulo*)
+    + calcularTotal(): double
+    + mostrar()
+}
+
+' Clase Gestora (Singleton/Contexto)
+class GestorDatos {
+    - articulos: list<unique_ptr<Articulo>>
+    - proveedores: list<unique_ptr<Proveedor>>
+    - empleados: list<unique_ptr<Empleado>>
+    - pedidos: list<unique_ptr<PedidoProveedor>>
+    + cargarArticulo(...): Articulo*
+    + cargarProveedor(...): Proveedor*
+    + buscarProveedor(codigo: const string&): Proveedor*
+    + eliminarProveedor(codigo: const string&): bool
+    + cargarPedido(...): PedidoProveedor*
+    + mostrarPedidos()
+}
+
+' Relaciones
+
+' 1. Relaciones de Propiedad (unique_ptr) en GestorDatos
+' Estas se modelan como COMPOSICIÓN (rombo relleno), ya que GestorDatos posee y gestiona el ciclo de vida de estos objetos.
+
+GestorDatos "1" *-- "many" Articulo : <<owns>>
+GestorDatos "1" *-- "many" Proveedor : <<owns>>
+GestorDatos "1" *-- "many" Empleado : <<owns>>
+GestorDatos "1" *-- "many" PedidoProveedor : <<owns>>
+
+' 2. Relaciones de PedidoProveedor
+
+' AGREGACIÓN (Compartida/Referencia): Un PedidoProveedor hace referencia a instancias de Proveedor, Empleado y Articulo.
+' Los objetos referenciados NO son propiedad exclusiva de PedidoProveedor (GestorDatos es el propietario real).
+
+PedidoProveedor "many" o-- "1" Proveedor : Asignado a
+PedidoProveedor "many" o-- "1" Empleado : Responsable
+PedidoProveedor "1" o-- "many" Articulo : Contiene
+
+' 3. Relación de Dependencia
+' Aunque no está explícito en el diagrama de clases, GestorDatos depende de las clases para sus métodos de carga/búsqueda.
+' En este caso, la agregación ya captura la dependencia más fuerte.
+
+@enduml

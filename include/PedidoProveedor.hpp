@@ -11,10 +11,10 @@ using namespace std;
 class PedidoProveedor {
 private:
     string codigo;
-    Proveedor* proveedor; // 
+    Proveedor* proveedor; 
     Empleado* empleado;
     list<Articulo*> articulos; 
-    // Los Articulo* son punteros a objetos gestionados por GestorDatos.
+    
 
 public:
     PedidoProveedor(string codigo, Proveedor* proveedor, Empleado* empleado);
@@ -24,7 +24,7 @@ public:
     void mostrar() const;
     void agregarArticulo(Articulo* articulo);
     void mostrarArticulos() const;
-    double calcularTotal() const; // GRASP: Experto en Información
+    double calcularTotal() const; 
 };
 
 #endif

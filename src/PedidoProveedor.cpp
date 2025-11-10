@@ -24,7 +24,7 @@ void PedidoProveedor::mostrarArticulos() const {
     }
 }
 
-// GRASP: Experto en Información
+
 double PedidoProveedor::calcularTotal() const {
     double total = 0.0;
     for (Articulo* articulo : articulos) {

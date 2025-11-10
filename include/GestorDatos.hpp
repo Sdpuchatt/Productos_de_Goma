@@ -38,6 +38,8 @@ public:
 
     // 5. Mostrar los pedidos a los Proveedores.
     void mostrarPedidos() const;
+    
+    void mostrarProveedores() const;
 };
 
 #endif
